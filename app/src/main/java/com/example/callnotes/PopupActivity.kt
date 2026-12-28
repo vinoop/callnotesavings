@@ -34,6 +34,6 @@ class PopupActivity : Activity() {
         }
         setContentView(ScrollView(this).apply { addView(root) })
     }
-    private fun field(hintText: String, value: String) = EditText(this).apply { hint = hintText; setText(value); singleLine = true; setPadding(14, 4, 14, 4); setTextColor(navy); background = rounded(Color.WHITE); layoutParams = LinearLayout.LayoutParams(-1, 52).apply { bottomMargin = 9 } }
+    private fun field(hintText: String, value: String) = EditText(this).apply { hint = hintText; setText(value); setSingleLine(true); setPadding(14, 4, 14, 4); setTextColor(navy); background = rounded(Color.WHITE); layoutParams = LinearLayout.LayoutParams(-1, 52).apply { bottomMargin = 9 } }
     private fun rounded(color: Int) = android.graphics.drawable.GradientDrawable().apply { setColor(color); cornerRadius = 14f }
 }
