@@ -45,8 +45,8 @@ class MainActivity : Activity() {
         content.addView(label("Quick note", 20, navy, true))
         content.addView(label("Your latest call details are filled in when available.", 13, Color.DKGRAY, false).apply { setPadding(0, 4, 0, 14) })
         val prefs = getSharedPreferences("call_state", MODE_PRIVATE)
-        val caller = EditText(this).field("Caller name", prefs.getString("last_caller_name", "") ?: "")
-        val number = EditText(this).field("Mobile number", prefs.getString("last_number", "") ?: "")
+       val caller = field("Caller name", prefs.getString("last_caller_name", "") ?: "")
+val number = field("Mobile number", prefs.getString("last_number", "") ?: "")
         val type = callType(prefs.getInt("last_call_type", 0))
         content.addView(caller); content.addView(number)
         content.addView(label("Call type: $type", 13, Color.DKGRAY, false).apply { setPadding(4, 8, 4, 8) })
@@ -76,32 +76,18 @@ class MainActivity : Activity() {
         setContentView(ScrollView(this).apply { addView(root) })
     }
 
-    private fun showSavedNotes() {
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(18, 24, 18, 18); setBackgroundColor(pale) }
-        root.addView(label("Saved notes", 24, navy, true))
-        root.addView(label("Text files in Downloads/CallNotes", 13, Color.DKGRAY, false).apply { setPadding(0, 5, 0, 16) })
-        val back = button("← Back", navy); root.addView(back); back.setOnClickListener { showHome() }
-        val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        root.addView(list)
-        try {
-            val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
-            contentResolver.query(collection, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME, MediaStore.MediaColumns.DATE_ADDED, MediaStore.MediaColumns._ID, MediaStore.MediaColumns.RELATIVE_PATH), "${MediaStore.MediaColumns.RELATIVE_PATH}=?", arrayOf("Download/CallNotes/"), "${MediaStore.MediaColumns.DATE_ADDED} DESC")?.use { c ->
-                val nameCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
-                val idCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
-                while (c.moveToNext()) {
-                    val name = c.getString(nameCol)
-                    val id = c.getLong(idCol)
-                    val uri = Uri.withAppendedPath(collection, id.toString())
-                    val item = button("📄  $name", Color.WHITE).apply { setTextColor(navy); gravity = Gravity.START or Gravity.CENTER_VERTICAL }
-                    list.addView(item, LinearLayout.LayoutParams(-1, 54).apply { topMargin = 7 })
-                    item.setOnClickListener { openText(uri) }
-                }
-            }
-        } catch (_: Exception) { }
-        if (list.childCount == 0) list.addView(label("No saved notes yet.", 14, Color.DKGRAY, false).apply { setPadding(4, 20, 4, 10) })
-        setContentView(ScrollView(this).apply { addView(root) })
+    private fun field(hintText: String, value: String) = EditText(this).apply {
+    hint = hintText
+    setText(value)
+    setSingleLine(true)
+    setPadding(14, 4, 14, 4)
+    setTextColor(navy)
+    setHintTextColor(Color.GRAY)
+    background = rounded(Color.WHITE, 12)
+    layoutParams = LinearLayout.LayoutParams(-1, 52).apply {
+        bottomMargin = 9
     }
-
+}
     private fun openText(uri: Uri) {
         try { startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/plain").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)) }
         catch (_: Exception) { toast("No text viewer is available on this phone.") }
