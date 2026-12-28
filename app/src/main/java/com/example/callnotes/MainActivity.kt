@@ -111,7 +111,7 @@ class MainActivity : Activity() {
         1 -> "Incoming"; 2 -> "Outgoing"; 3 -> "Missed"; 5 -> "Rejected"; else -> "Not available"
     }
     private fun EditText.field(hintText: String, value: String) = EditText(this).apply {
-        hint = hintText; setText(value); singleLine = true; setPadding(14, 4, 14, 4)
+        hint = hintText; setText(value); setSingleLine(true);setPadding(14, 4, 14, 4)
         setTextColor(navy); setHintTextColor(Color.GRAY); background = rounded(Color.WHITE, 12)
         layoutParams = LinearLayout.LayoutParams(-1, 52).apply { bottomMargin = 9 }
     }
