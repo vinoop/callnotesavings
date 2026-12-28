@@ -2,7 +2,7 @@ package com.example.callnotes
 
 import android.app.Activity
 import android.graphics.Color
-import android.os.Bundle
+import android.os.Bundle 
 import android.view.Gravity
 import android.widget.*
 
